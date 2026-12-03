@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+
+test("exibe o modo demonstrativo e os estados sem progresso", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByText("Modo demonstrativo", { exact: true })).toBeVisible();
+  await expect(page.getByText("Sem conclusões registradas")).toBeVisible();
+  await expect(page.getByText("Sem tentativas registradas")).toBeVisible();
+  await expect(page.getByText("Sem resultados registrados")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
+
+  await page.getByRole("link", { name: "Entrar" }).click();
+  await expect(page.getByText("Configure o Supabase para habilitar o login.", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("Senha")).toHaveCount(0);
+});
+
+test("navega pelos módulos e identifica a página atual", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  const isMobile = await toggle.isVisible();
+  const nav = page.getByRole("navigation", { name: "Navegação principal" });
+
+  for (const [slug, title, empty] of [
+    ["aulas", "Aulas", "Nenhuma aula disponível"],
+    ["simulados", "Simulados", "Nenhum simulado disponível"],
+    ["flashcards", "Flashcards", "Nenhum flashcard disponível"],
+    ["desempenho", "Desempenho", "Sem dados de desempenho"],
+    ["biblioteca", "Biblioteca", "Nenhum material adicional disponível"],
+  ]) {
+    if (isMobile) await toggle.click();
+    const link = nav.getByRole("link", { name: title });
+    await link.click();
+    await expect(page).toHaveURL(`/${slug}`);
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: empty })).toBeVisible();
+    if (isMobile) {
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await toggle.click();
+    }
+    await expect(link).toHaveAttribute("aria-current", "page");
+    if (isMobile) await page.getByRole("button", { name: "Fechar menu" }).click();
+  }
+
+  await expect(page.getByRole("link", { name: "ISTQB Certificação e syllabus" })).toHaveAttribute(
+    "href", "https://istqb.org/certifications/gen-ai/",
+  );
+});
+
+test("permite acessar a Biblioteca em uma janela baixa", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "A navegação lateral é usada no desktop.");
+  await page.setViewportSize({ width: 1024, height: 300 });
+  await page.goto("/aulas");
+
+  const navigation = page.getByRole("navigation", { name: "Navegação principal" });
+  const library = navigation.getByRole("link", { name: "Biblioteca" });
+  await navigation.hover();
+  await page.mouse.wheel(0, 500);
+  await expect(library).toBeInViewport({ ratio: 1 });
+  await library.click();
+  await expect(page).toHaveURL("/biblioteca");
+});
+
+test("move o foco para o conteúdo ao navegar com o teclado no celular", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "celular", "O menu recolhível é usado no celular.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir menu" }).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Aulas" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/aulas");
+  await expect(page.getByRole("main")).toBeFocused();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});
