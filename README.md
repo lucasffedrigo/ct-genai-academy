@@ -67,6 +67,16 @@ Em Linux, caso faltem dependências do navegador, instale-as com `npx playwright
 
 A trilha cobre os 37 objetivos teóricos dos cinco capítulos do syllabus oficial em inglês, versão 1.1 de 27/04/2026. Cada aula indica o código, nível, seção e página de referência. A biblioteca também aponta para a tradução do BSTQB. Há uma divergência na redação do objetivo GenAI-1.1.4 entre os dois documentos. A aula cobre visão e linguagem e inclui prática de instrução multimodal, seguindo a edição em inglês para o objetivo.
 
+## Revisão e desempenho
+
+Abra **Flashcards** para revisar um cartão por objetivo oficial. Confira a resposta e indique se lembrou. Os acertos avançam pelos intervalos de 1, 3, 7 e 14 dias; um erro volta ao intervalo de um dia. A fila mostra as revisões vencidas antes de cartões novos. Aulas também têm um link para o cartão correspondente.
+
+Em **Desempenho**, consulte seus acertos por capítulo e nível cognitivo, com questões inéditas e repetidas separadas. A análise usa até 50 tentativas encerradas. “Sem respostas” indica falta de evidência, enquanto “0 acertos em N respostas” indica respostas registradas sem acerto. Questões em branco não contam como avaliação do objetivo. As recomendações exibem o motivo da revisão e links para aulas, cartões ou correções.
+
+As revisões usam o mesmo SQLite e o mesmo perfil dos simulados. Sem Supabase, ficam associadas ao navegador neste servidor. Os intervalos são uma heurística de estudo, e a nota dos treinos não indica aprovação.
+
+As 37 aulas incluem pontos para dominar, exemplo comentado, exercício, resposta de verificação e referência oficial. Tópicos selecionados têm leituras e aulas da Microsoft ou IBM como complemento em inglês. Os links abrem as páginas dos autores, que podem incluir assuntos mais amplos do que os objetivos da prova.
+
 ## Referências oficiais
 
 - [BSTQB](https://bstqb.qa/ct-genai)

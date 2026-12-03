@@ -25,7 +25,7 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
   for (const [slug, title, empty] of [
     ["aulas", "Aulas", "1. Fundamentos de IA generativa"],
     ["simulados", "Simulados", "Treino cronometrado"],
-    ["flashcards", "Flashcards", "Nenhum flashcard disponível"],
+    ["flashcards", "Flashcards", "O que distingue um sistema simbólico de um classificador treinado com exemplos?"],
     ["desempenho", "Desempenho", "Progresso nas aulas"],
     ["biblioteca", "Biblioteca", "Referências oficiais"],
   ]) {
@@ -83,6 +83,13 @@ test("abre uma aula referenciada e persiste a conclusão no navegador", async ({
   await lessonLinks.first().click();
 
   await expect(page.getByRole("heading", { name: "O espectro da inteligência artificial" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "O que você precisa dominar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Exemplo comentado" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Introdução à IA generativa e aos LLMs" })).toHaveAttribute(
+    "href", "https://github.com/microsoft/generative-ai-for-beginners/tree/main/01-introduction-to-genai",
+  );
+  await page.getByText("O que distingue um sistema simbólico de um classificador treinado com exemplos?").click();
+  await expect(page.getByText("O simbólico aplica regras explícitas.", { exact: false })).toBeVisible();
   await expect(page.getByRole("link", { name: /seção 1.1.1/ })).toHaveAttribute(
     "href", "https://istqb.org/?sdm_process_download=1&download_id=6295#page=14",
   );
