@@ -45,6 +45,11 @@ O SQLite embutido no Node grava os simulados em `.academy-data/`, fora do Git. A
 
 Sem conta, o histórico pertence ao perfil do navegador que iniciou a tentativa, identificado por um cookie HTTP-only. Com sessão Supabase, pertence à conta autenticada nesse servidor. Os históricos são independentes e não são transferidos ao entrar ou sair da conta. As telas mostram até 50 tentativas recentes.
 
+## Hospedar e acessar de fora de casa
+
+- [Servidor de casa com Docker e acesso privado pelo Tailscale](docs/DEPLOY-CASA.md)
+- [Preparação para Vercel e requisitos de persistência](docs/DEPLOY-VERCEL.md)
+
 ## Validação
 
 ```bash
@@ -55,6 +60,8 @@ npx playwright install chromium
 npm run test:e2e
 npm run build
 ```
+
+O GitHub Actions roda a mesma suíte nos PRs e na `main`, além de testar a migração RLS com duas contas e acesso anônimo em PostgreSQL descartável. Uma suíte separada roda o fluxo de login, conclusão de aula e logout com GoTrue e PostgREST locais de teste.
 
 Em Linux, caso faltem dependências do navegador, instale-as com `npx playwright install --with-deps chromium` em um ambiente com permissão para instalar pacotes do sistema. O Playwright inicia o app na porta 3100 em modo demonstrativo e cobre a navegação em desktop e celular. Para iniciar o build de produção, use `npm start`.
 

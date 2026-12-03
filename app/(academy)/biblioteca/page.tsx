@@ -32,7 +32,7 @@ export default function LibraryPage() {
               <h3>{number}. {title}</h3>
               <div>
                 <Link className="inline-link" href={`/aulas#capitulo-${number}`} aria-label={`Ver aulas do capítulo ${number}`}>Ver aulas</Link>
-                <a className="inline-link" href={syllabusPage(page)} aria-label={`Consultar capítulo ${number} no syllabus`}>Consultar syllabus</a>
+                <a className="inline-link" href={syllabusPage(page)} aria-label={`Consultar syllabus do capítulo ${number}`}>Consultar syllabus</a>
               </div>
             </li>
           ))}
