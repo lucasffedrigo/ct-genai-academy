@@ -49,7 +49,7 @@ export function Navigation() {
       </div>
       <nav id="navigation" aria-label="Navegação principal" className={expanded ? "nav expanded" : "nav"}>
         {links.map(({ href, title, icon: Icon }) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
             onNavigate={() => closeMenuAfterNavigation(href)}>
             <Icon aria-hidden="true" size={19} /> {title}
           </Link>

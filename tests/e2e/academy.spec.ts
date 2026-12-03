@@ -4,7 +4,7 @@ test("exibe o modo demonstrativo e os estados sem progresso", async ({ page }) =
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText("Modo demonstrativo", { exact: true })).toBeVisible();
-  await expect(page.getByText("Sem conclusões registradas")).toBeVisible();
+  await expect(page.getByText("Progresso indisponível")).toBeVisible();
   await expect(page.getByText("Sem tentativas registradas")).toBeVisible();
   await expect(page.getByText("Sem resultados registrados")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -23,11 +23,11 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Navegação principal" });
 
   for (const [slug, title, empty] of [
-    ["aulas", "Aulas", "Nenhuma aula disponível"],
+    ["aulas", "Aulas", "1. Fundamentos de IA generativa"],
     ["simulados", "Simulados", "Nenhum simulado disponível"],
     ["flashcards", "Flashcards", "Nenhum flashcard disponível"],
-    ["desempenho", "Desempenho", "Sem dados de desempenho"],
-    ["biblioteca", "Biblioteca", "Nenhum material adicional disponível"],
+    ["desempenho", "Desempenho", "Progresso nas aulas"],
+    ["biblioteca", "Biblioteca", "Referências oficiais"],
   ]) {
     if (isMobile) await toggle.click();
     const link = nav.getByRole("link", { name: title });
@@ -43,7 +43,7 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
     if (isMobile) await page.getByRole("button", { name: "Fechar menu" }).click();
   }
 
-  await expect(page.getByRole("link", { name: "ISTQB Certificação e syllabus" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Certificação internacional/ })).toHaveAttribute(
     "href", "https://istqb.org/certifications/gen-ai/",
   );
 });
@@ -74,4 +74,26 @@ test("move o foco para o conteúdo ao navegar com o teclado no celular", async (
   await expect(page).toHaveURL("/aulas");
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("abre uma aula referenciada sem oferecer gravação no modo demonstrativo", async ({ page }) => {
+  await page.goto("/aulas");
+  const lessonLinks = page.locator(".lesson-list a");
+  await expect(lessonLinks).toHaveCount(37);
+  await lessonLinks.first().click();
+
+  await expect(page.getByRole("heading", { name: "O espectro da inteligência artificial" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /seção 1.1.1/ })).toHaveAttribute(
+    "href", "https://istqb.org/?sdm_process_download=1&download_id=6295#page=14",
+  );
+  if (await page.getByRole("button", { name: "Abrir menu" }).isVisible()) {
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+  }
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Aulas" }))
+    .toHaveAttribute("aria-current", "location");
+  await expect(page.getByRole("button", { name: "Marcar como concluída" })).toHaveCount(0);
+  await page.getByRole("link", { name: /Próxima aula/ }).click();
+  await expect(page).toHaveURL("/aulas/genai-1-1-2");
+  await page.getByRole("link", { name: "Voltar para a trilha" }).click();
+  await expect(page).toHaveURL(/\/aulas#capitulo-1$/);
 });

@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { findModule, modules } from "@/lib/modules";
 
-const references = [
-  { title: "BSTQB", description: "Página da certificação no Brasil", url: "https://bstqb.qa/ct-genai" },
-  { title: "ISTQB", description: "Certificação e syllabus", url: "https://istqb.org/certifications/gen-ai/" },
-  { title: "Glossário ISTQB", description: "Terminologia de testes de software", url: "https://glossary.istqb.org/" },
-];
+const remainingModules = modules.filter(({ slug }) => slug === "simulados" || slug === "flashcards");
 
 export function generateStaticParams() {
-  return modules.map(({ slug }) => ({ modulo: slug }));
+  return remainingModules.map(({ slug }) => ({ modulo: slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/[modulo]">): Promise<Metadata> {
   return { title: findModule((await params).modulo)?.title };
@@ -20,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[modulo]">): Prom
 export default async function ModulePage({ params }: PageProps<"/[modulo]">) {
   const studyModule = findModule((await params).modulo);
   if (!studyModule) notFound();
-  const { title, description, empty, detail, icon: Icon, color, slug } = studyModule;
+  const { title, description, empty, detail, icon: Icon, color } = studyModule;
 
   return (
     <>
@@ -30,21 +27,6 @@ export default async function ModulePage({ params }: PageProps<"/[modulo]">) {
         <h2 id="estado">{empty}</h2>
         <p>{detail}</p>
       </section>
-      {slug === "biblioteca" && (
-        <section aria-labelledby="referencias">
-          <h2 id="referencias" className="section-heading">Referências oficiais</h2>
-          <ul className="indicator-grid">
-            {references.map(({ title, description, url }) => (
-              <li key={url}>
-                <a className="panel module-link" href={url}>
-                  <ArrowUpRight className="module-arrow" size={18} aria-hidden="true" />
-                  <h3>{title}</h3><p>{description}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   );
 }
