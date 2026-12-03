@@ -47,3 +47,31 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
     "href", "https://istqb.org/certifications/gen-ai/",
   );
 });
+
+test("permite acessar a Biblioteca em uma janela baixa", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "A navegação lateral é usada no desktop.");
+  await page.setViewportSize({ width: 1024, height: 300 });
+  await page.goto("/aulas");
+
+  const navigation = page.getByRole("navigation", { name: "Navegação principal" });
+  const library = navigation.getByRole("link", { name: "Biblioteca" });
+  await navigation.hover();
+  await page.mouse.wheel(0, 500);
+  await expect(library).toBeInViewport({ ratio: 1 });
+  await library.click();
+  await expect(page).toHaveURL("/biblioteca");
+});
+
+test("move o foco para o conteúdo ao navegar com o teclado no celular", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "celular", "O menu recolhível é usado no celular.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir menu" }).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Aulas" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/aulas");
+  await expect(page.getByRole("main")).toBeFocused();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});

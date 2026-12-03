@@ -3,7 +3,7 @@
 import { LayoutDashboard, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { modules } from "@/lib/modules";
 import { Brand } from "./brand";
 
@@ -15,6 +15,25 @@ const links = [
 export function Navigation() {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
+  const pendingFocus = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (pendingFocus.current === pathname) {
+      pendingFocus.current = null;
+      document.getElementById("conteudo")?.focus();
+    }
+  }, [pathname]);
+
+  function closeMenuAfterNavigation(href: string) {
+    if (!expanded) return;
+
+    setExpanded(false);
+    if (href === pathname) {
+      document.getElementById("conteudo")?.focus();
+    } else {
+      pendingFocus.current = href;
+    }
+  }
 
   return (
     <aside className="sidebar">
@@ -31,7 +50,7 @@ export function Navigation() {
       <nav id="navigation" aria-label="Navegação principal" className={expanded ? "nav expanded" : "nav"}>
         {links.map(({ href, title, icon: Icon }) => (
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
-            onClick={() => setExpanded(false)}>
+            onNavigate={() => closeMenuAfterNavigation(href)}>
             <Icon aria-hidden="true" size={19} /> {title}
           </Link>
         ))}

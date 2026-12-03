@@ -16,7 +16,7 @@ button { cursor: pointer; }
 .skip-link { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 10px; background: white; transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
 .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
-.sidebar { display: flex; flex-direction: column; position: sticky; top: 0; height: 100dvh; background: white; border-right: 1px solid var(--line); padding: 25px 16px 18px; }
+.sidebar { display: flex; flex-direction: column; position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: white; border-right: 1px solid var(--line); padding: 25px 16px 18px; }
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding-inline: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
 .brand small { display: block; color: var(--muted); font-size: .65rem; letter-spacing: .15em; margin-top: 3px; }

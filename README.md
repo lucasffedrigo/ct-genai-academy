@@ -16,7 +16,7 @@ Acesse [localhost:3000](http://localhost:3000). Com as variáveis do Supabase va
 ## Habilitar autenticação com Supabase
 
 1. Copie `.env.example` para `.env.local`. Preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` com a URL e a chave publicável do projeto. Mantenha chaves secretas e de serviço fora do frontend e do repositório.
-2. Aplique [a migração](supabase/migrations/20261203000000_create_lesson_progress.sql) pelo SQL Editor ou, com a CLI do Supabase instalada e autenticada, execute `supabase link --project-ref <referencia>` e `supabase db push` no projeto de desenvolvimento. A migração cria a tabela de conclusões com RLS. Cada usuário autenticado pode ler e registrar suas próprias conclusões.
+2. Aplique [a migração](supabase/migrations/20261203000000_create_lesson_progress.sql) pelo SQL Editor ou, com a CLI do Supabase instalada e autenticada, use a CLI v3 e execute `supabase link --project-ref <referencia>` seguido de `supabase db push --remote` no projeto de desenvolvimento. A migração cria a tabela de conclusões com RLS. Cada usuário autenticado pode ler e registrar suas próprias conclusões.
 3. Habilite o provedor de e-mail e crie um usuário de teste em **Authentication → Users**, com e-mail confirmado e senha. Reinicie o servidor e use **Entrar**. Depois, use **Sair** para encerrar a sessão deste navegador.
 
 A Sprint 1 prepara a autenticação e o banco. O registro de aulas e a exibição de progresso entram na Sprint 2. Teste login, logout e isolamento entre contas em um projeto de desenvolvimento antes de usar dados reais.
