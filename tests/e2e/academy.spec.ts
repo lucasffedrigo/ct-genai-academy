@@ -6,7 +6,7 @@ test("exibe o modo demonstrativo com progresso local inicial", async ({ page }) 
   await expect(page.getByText("Modo demonstrativo", { exact: true })).toBeVisible();
   await expect(page.getByText("0 de 37 aulas concluídas")).toBeVisible();
   await expect(page.getByText("0 de 5 capítulos concluídos")).toBeVisible();
-  await expect(page.getByText("Sem tentativas registradas")).toBeVisible();
+  await expect(page.getByText("Sem treinos encerrados")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     page.viewportSize()!.width,
   );
@@ -24,7 +24,7 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
 
   for (const [slug, title, empty] of [
     ["aulas", "Aulas", "1. Fundamentos de IA generativa"],
-    ["simulados", "Simulados", "Nenhum simulado disponível"],
+    ["simulados", "Simulados", "Treino cronometrado"],
     ["flashcards", "Flashcards", "Nenhum flashcard disponível"],
     ["desempenho", "Desempenho", "Progresso nas aulas"],
     ["biblioteca", "Biblioteca", "Referências oficiais"],

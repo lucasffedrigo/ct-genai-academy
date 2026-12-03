@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "treino-1-1-1",
+      "objective": "GenAI-1.1.1",
+      "points": 1,
+      "prompt": "Qual abordagem descreve um sistema que marca um resultado como crítico sempre que uma regra escrita por especialistas encontra falha no fluxo de pagamento?",
+      "options": [
+        {
+          "text": "Modelo ajustado para instruções.",
+          "explanation": "O caso não envolve um modelo treinado para seguir instruções."
+        },
+        {
+          "text": "IA simbólica baseada em regras.",
+          "explanation": "A decisão resulta diretamente de uma regra explícita sobre fatos observáveis."
+        },
+        {
+          "text": "Aprendizado supervisionado.",
+          "explanation": "A regra foi escrita por especialistas, sem treinamento sobre exemplos rotulados."
+        },
+        {
+          "text": "Geração aumentada por recuperação.",
+          "explanation": "Não há busca de trechos nem geração de uma resposta."
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "treino-1-1-2",
+      "objective": "GenAI-1.1.2",
+      "points": 1,
+      "prompt": "Uma equipe envia uma especificação longa e um relatório ao LLM. O modelo recebe apenas parte do material. Qual propriedade precisa ser verificada primeiro?",
+      "options": [
+        {
+          "text": "Temperatura de amostragem.",
+          "explanation": "Ela influencia a variabilidade da saída, sem determinar a capacidade de entrada."
+        },
+        {
+          "text": "Taxa de acerto dos testes gerados.",
+          "explanation": "É uma métrica de avaliação posterior, sem medir a capacidade de contexto."
+        },
+        {
+          "text": "Janela de contexto e contagem de tokens.",
+          "explanation": "A janela limita o volume disponível e o tokenizador determina quanto cada entrada ocupa."
+        },
+        {
+          "text": "Quantidade de classes de equivalência.",
+          "explanation": "Ela orienta o projeto dos testes, sem definir o limite do modelo."
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "treino-1-1-3",
+      "objective": "GenAI-1.1.3",
+      "points": 1,
+      "prompt": "Um modelo pré-treinado foi adaptado com pares de instrução e resposta para seguir formatos solicitados. Como descrever a adaptação realizada?",
+      "options": [
+        {
+          "text": "O modelo passou a recuperar fontes em tempo de consulta.",
+          "explanation": "Recuperação depende de uma etapa de busca, ausente neste caso."
+        },
+        {
+          "text": "O modelo foi limitado a regras escritas manualmente.",
+          "explanation": "Treinar em exemplos não equivale a implementar um sistema de regras."
+        },
+        {
+          "text": "O modelo ganhou necessariamente um modo de raciocínio com mais computação.",
+          "explanation": "Essa característica não decorre apenas do ajuste em pares de instrução e resposta."
+        },
+        {
+          "text": "O modelo foi ajustado para instruções.",
+          "explanation": "O treino adicional busca melhorar a resposta a pedidos e formatos definidos."
+        }
+      ],
+      "correct": "d"
+    },
+    {
+      "id": "treino-1-1-4",
+      "objective": "GenAI-1.1.4",
+      "points": 1,
+      "prompt": "Uma captura mostra o botão Enviar desabilitado e o requisito diz que ele depende do preenchimento de dois campos. Qual pedido combina adequadamente as duas fontes?",
+      "options": [
+        {
+          "text": "Identifique os elementos visíveis e proponha testes para a regra, marcando como hipótese qualquer comportamento não observável.",
+          "explanation": "O pedido usa imagem e texto e diferencia evidência visual de inferência."
+        },
+        {
+          "text": "Descreva a captura e conclua que o botão sempre exige exatamente dois campos.",
+          "explanation": "Uma captura mostra um estado. O comportamento descrito depende do requisito."
+        },
+        {
+          "text": "Ignore a captura e copie o requisito em formato de tabela.",
+          "explanation": "O resultado não usa os elementos visuais exigidos pela tarefa."
+        },
+        {
+          "text": "Determine pela imagem as regras internas do botão, incluindo exceções não documentadas.",
+          "explanation": "Uma imagem não mostra regras internas ou exceções que não aparecem na base de teste."
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "treino-2-1-2",
+      "objective": "GenAI-2.1.2",
+      "points": 1,
+      "prompt": "Uma equipe já tem dois exemplos aprovados de relatórios de defeito e quer manter o mesmo formato em novos relatórios. Qual técnica usa esses exemplos de forma direta?",
+      "options": [
+        {
+          "text": "Encadear análise, classificação e redação sem mostrar os exemplos.",
+          "explanation": "O encadeamento divide a tarefa, mas não apresenta o padrão dos exemplos."
+        },
+        {
+          "text": "Pedir que o modelo invente um formato próprio.",
+          "explanation": "A instrução deixa o formato aberto em vez de comunicar o padrão aprovado."
+        },
+        {
+          "text": "Incluir os dois relatórios como exemplos few-shot.",
+          "explanation": "As demonstrações exibem concretamente a estrutura que se espera da saída."
+        },
+        {
+          "text": "Aumentar a janela de contexto sem adicionar os relatórios.",
+          "explanation": "Capacidade adicional por si só não transmite o padrão."
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "treino-2-2-1",
+      "objective": "GenAI-2.2.1",
+      "points": 2,
+      "prompt": "O requisito diz que pedidos pagos podem ser cancelados até 24 horas depois do pagamento, mas não define o comportamento no instante exato do limite. Qual saída serve à análise de teste?",
+      "options": [
+        {
+          "text": "Listar testes para 23 e 25 horas e ignorar o limite até o código estar pronto.",
+          "explanation": "Essa abordagem omite a ambiguidade que afeta o resultado esperado no limite."
+        },
+        {
+          "text": "Registrar condições antes, no limite e depois de 24 horas e pedir esclarecimento sobre inclusão do limite.",
+          "explanation": "A análise propõe condições rastreáveis e preserva a decisão pendente."
+        },
+        {
+          "text": "Definir de imediato que 24 horas são aceitas e automatizar a regra.",
+          "explanation": "A automação codificaria uma interpretação ainda não confirmada."
+        },
+        {
+          "text": "Executar um teste de 24 horas e usar o resultado atual como requisito.",
+          "explanation": "O resultado observado não decide por si só qual comportamento é o esperado."
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "treino-2-2-2",
+      "objective": "GenAI-2.2.2",
+      "points": 2,
+      "prompt": "Uma compra tem frete grátis a partir de R$ 100,00. Qual trio de casos o revisor deve manter como teste de fronteira?",
+      "options": [
+        {
+          "text": "R$ 0,00 com cobrança, R$ 50,00 com cobrança e R$ 200,00 sem cobrança.",
+          "explanation": "As entradas cobrem dois resultados, mas não exercitam a vizinhança do limite."
+        },
+        {
+          "text": "R$ 99,99 sem cobrança, R$ 100,00 sem cobrança e R$ 100,01 sem cobrança.",
+          "explanation": "O esperado para o valor logo abaixo contraria a regra."
+        },
+        {
+          "text": "R$ 99,99 com cobrança, R$ 100,00 com cobrança e R$ 100,01 sem cobrança.",
+          "explanation": "O requisito inclui o valor exato de R$ 100,00 na faixa de gratuidade."
+        },
+        {
+          "text": "R$ 99,99 com cobrança, R$ 100,00 sem cobrança e R$ 100,01 sem cobrança.",
+          "explanation": "Os casos cobrem imediatamente abaixo, no limite e imediatamente acima, com os oráculos corretos."
+        }
+      ],
+      "correct": "d"
+    },
+    {
+      "id": "treino-2-2-4",
+      "objective": "GenAI-2.2.4",
+      "points": 2,
+      "prompt": "Um relatório contém 30 testes aprovados, 5 reprovados, 5 bloqueados e 10 pendentes. Como o resumo deve informar a taxa de aprovação entre testes com resultado aprovado ou reprovado?",
+      "options": [
+        {
+          "text": "Usar 30/35 e reportar separadamente os bloqueados e pendentes.",
+          "explanation": "O denominador de 35 inclui exatamente os resultados definidos para a métrica."
+        },
+        {
+          "text": "Usar 30/50 e chamar o resultado de taxa entre testes com resultado.",
+          "explanation": "O total planejado inclui testes sem resultado aprovado ou reprovado."
+        },
+        {
+          "text": "Usar 30/40 e agrupar bloqueados com os testes que têm resultado.",
+          "explanation": "Bloqueio é um estado separado na definição da métrica."
+        },
+        {
+          "text": "Usar 30/30 para evitar considerar falhas de execução.",
+          "explanation": "A exclusão dos reprovados torna a taxa inadequada à definição."
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "treino-3-1-1",
+      "objective": "GenAI-3.1.1",
+      "points": 1,
+      "prompt": "Ao resumir um relatório, o modelo cita um requisito numerado que não consta de nenhuma fonte fornecida. Qual problema descreve melhor essa afirmação?",
+      "options": [
+        {
+          "text": "Falha de cobertura de dispositivos.",
+          "explanation": "O problema central é a referência sem respaldo, e não o conjunto de dispositivos."
+        },
+        {
+          "text": "Variação de estilo.",
+          "explanation": "A mudança não é apenas de forma. Foi apresentada uma informação que não consta das fontes."
+        },
+        {
+          "text": "Alucinação.",
+          "explanation": "O modelo apresentou como fato uma referência não sustentada pela base."
+        },
+        {
+          "text": "Erro de arredondamento.",
+          "explanation": "Não há cálculo numérico envolvido."
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "treino-3-1-2",
+      "objective": "GenAI-3.1.2",
+      "points": 2,
+      "prompt": "A regra aceita idade a partir de 18 anos. Uma saída afirma que 18 deve ser rejeitado e que uma regra adicional exige comprovante, embora a base não o mencione. Como revisar a saída?",
+      "options": [
+        {
+          "text": "Aceitar ambos os casos porque a saída parece detalhada.",
+          "explanation": "Detalhamento não substitui a verificação contra a base de teste."
+        },
+        {
+          "text": "Corrigir a decisão sobre 18 e marcar a exigência de comprovante como afirmação sem fonte.",
+          "explanation": "A revisão distingue a conclusão incompatível com a regra da exigência não sustentada."
+        },
+        {
+          "text": "Alterar o requisito para acomodar os dois casos sugeridos.",
+          "explanation": "Modificar a base para justificar a saída inverte a direção da validação."
+        },
+        {
+          "text": "Remover todos os casos relacionados à idade.",
+          "explanation": "Isso elimina cobertura de uma regra conhecida em vez de corrigir a saída."
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "treino-3-2-3",
+      "objective": "GenAI-3.2.3",
+      "points": 1,
+      "prompt": "Uma equipe quer resumir falhas que incluem nomes e identificadores de sessão. Qual preparação protege melhor os dados antes de enviá-los a um serviço aprovado?",
+      "options": [
+        {
+          "text": "Enviar o log bruto e pedir que o modelo oculte os campos na resposta.",
+          "explanation": "Os dados já teriam sido expostos ao serviço antes da geração da resposta."
+        },
+        {
+          "text": "Substituir apenas o nome e manter todos os identificadores de sessão.",
+          "explanation": "Identificadores ainda podem ser dados sensíveis e devem ser avaliados e minimizados."
+        },
+        {
+          "text": "Confiar na revisão humana depois que os logs forem processados.",
+          "explanation": "A revisão posterior não evita exposição na entrada."
+        },
+        {
+          "text": "Remover ou substituir localmente campos desnecessários e conferir as regras de acesso e retenção.",
+          "explanation": "A minimização acontece antes do envio e as regras do serviço são consideradas."
+        }
+      ],
+      "correct": "d"
+    },
+    {
+      "id": "treino-3-3-1",
+      "objective": "GenAI-3.3.1",
+      "points": 1,
+      "prompt": "Dois fluxos produzem o mesmo resumo com qualidade equivalente. Um chama o modelo por teste e o outro agrupa resultados e chama o modelo por execução. Qual análise é adequada?",
+      "options": [
+        {
+          "text": "Comparar volume de tokens, quantidade de chamadas, modelo e infraestrutura.",
+          "explanation": "Esses fatores influenciam o consumo e ajudam a estimar o impacto."
+        },
+        {
+          "text": "Comparar apenas a quantidade de linhas do resumo final.",
+          "explanation": "O comprimento final não representa todo o processamento de entrada e saída."
+        },
+        {
+          "text": "Escolher automaticamente o fluxo com mais chamadas.",
+          "explanation": "A frequência é relevante, mas não justifica presumir eficiência."
+        },
+        {
+          "text": "Inferir emissões apenas pelo custo monetário cobrado.",
+          "explanation": "O preço não mede sozinho o consumo ou a origem da eletricidade."
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "treino-4-1-1",
+      "objective": "GenAI-4.1.1",
+      "points": 1,
+      "prompt": "Uma aplicação resume relatórios aprovados com um LLM e publica os rascunhos para revisão. Em que ponto deve controlar que apenas relatórios autorizados alimentem o contexto?",
+      "options": [
+        {
+          "text": "Na interface, apenas escondendo os relatórios da lista visual.",
+          "explanation": "A interface sozinha não impõe autorização no caminho efetivo de acesso aos dados."
+        },
+        {
+          "text": "Na camada que obtém os relatórios antes de montar o contexto.",
+          "explanation": "O serviço controla o acesso antes de compartilhar dados com o modelo."
+        },
+        {
+          "text": "Somente após a publicação do resumo.",
+          "explanation": "A informação já pode ter sido processada antes dessa checagem."
+        },
+        {
+          "text": "No tamanho máximo do resultado gerado.",
+          "explanation": "Limitar o tamanho da saída não decide se uma entrada pode ser acessada."
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "treino-4-1-2",
+      "objective": "GenAI-4.1.2",
+      "points": 1,
+      "prompt": "Uma ferramenta responde sobre uma regra de reembolso procurando trechos de especificações versionadas antes de chamar o LLM. Qual afirmação descreve o papel dessa busca?",
+      "options": [
+        {
+          "text": "Acrescenta evidências ao contexto para a resposta, sem exigir que os parâmetros do modelo sejam alterados.",
+          "explanation": "Em RAG, a recuperação fornece trechos relevantes no momento da consulta."
+        },
+        {
+          "text": "Retreina o modelo automaticamente sempre que encontra um documento.",
+          "explanation": "Recuperar documentos não altera os parâmetros por si só."
+        },
+        {
+          "text": "Elimina a necessidade de examinar a versão dos documentos.",
+          "explanation": "Fontes antigas podem sustentar respostas incompatíveis com a regra atual."
+        },
+        {
+          "text": "Garante que toda resposta será sustentada pela especificação.",
+          "explanation": "A recuperação pode errar e o modelo ainda pode produzir afirmações sem respaldo."
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "treino-4-1-3",
+      "objective": "GenAI-4.1.3",
+      "points": 1,
+      "prompt": "Uma equipe quer priorizar falhas com um agente. A aprovação de mudanças nos casos de teste deve continuar com uma pessoa. Qual desenho atende ao requisito?",
+      "options": [
+        {
+          "text": "Executar qualquer alteração de caso sugerida pelo agente e revisar depois.",
+          "explanation": "O agente já teria alterado dados antes da aprovação."
+        },
+        {
+          "text": "Programar publicação automática quando o modelo declarar confiança alta.",
+          "explanation": "A confiança declarada não substitui o controle de aprovação."
+        },
+        {
+          "text": "Permitir leitura e produção de rascunhos, com aprovação humana antes de escrever no sistema de testes.",
+          "explanation": "Esse desenho restringe ferramentas e mantém a decisão de escrita com a pessoa designada."
+        },
+        {
+          "text": "Dar acesso de edição geral e pedir ao agente por texto que espere.",
+          "explanation": "Instruções ao modelo não garantem a restrição de permissões."
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "treino-4-2-2",
+      "objective": "GenAI-4.2.2",
+      "points": 1,
+      "prompt": "A equipe vai trocar o modelo que classifica falhas e quer saber quando reverter a mudança. Qual prática pertence a LLMOps?",
+      "options": [
+        {
+          "text": "Avaliar apenas um exemplo que o modelo novo já classificou corretamente.",
+          "explanation": "Um exemplo escolhido após a observação tem cobertura insuficiente."
+        },
+        {
+          "text": "Guardar apenas o nome comercial do modelo.",
+          "explanation": "Sem versão, prompt e referência de comparação, é difícil reproduzir resultados."
+        },
+        {
+          "text": "Publicar a mudança e usar o número de acessos como única medida.",
+          "explanation": "Acessos não informam a qualidade ou os custos da classificação."
+        },
+        {
+          "text": "Versionar modelo e prompt, medir em dados representativos e definir indicadores de reversão.",
+          "explanation": "Isso permite avaliar a mudança, acompanhar efeitos e recuperar a configuração anterior."
+        }
+      ],
+      "correct": "d"
+    },
+    {
+      "id": "treino-5-1-1",
+      "objective": "GenAI-5.1.1",
+      "points": 1,
+      "prompt": "Qual situação exemplifica shadow AI?",
+      "options": [
+        {
+          "text": "Uso de uma ferramenta aprovada, com entrada sintética e monitoramento.",
+          "explanation": "A ferramenta está sob o processo autorizado."
+        },
+        {
+          "text": "Teste de um modelo num laboratório aprovado pela organização.",
+          "explanation": "Experimentação com aprovação e controles não caracteriza uso fora da governança."
+        },
+        {
+          "text": "Revisão de política de uso de modelos por uma equipe de conformidade.",
+          "explanation": "A revisão faz parte do processo de governança."
+        },
+        {
+          "text": "Envio de um relatório interno a uma ferramenta pessoal de IA sem aprovação.",
+          "explanation": "O uso ocorre fora dos controles e pode expor dados internos."
+        }
+      ],
+      "correct": "d"
+    },
+    {
+      "id": "treino-5-1-2",
+      "objective": "GenAI-5.1.2",
+      "points": 1,
+      "prompt": "Qual plano de piloto fornece melhor evidência para decidir se a equipe deve ampliar a geração de relatórios com IA?",
+      "options": [
+        {
+          "text": "Ampliar a adoção se a equipe enviar muitos prompts na primeira semana.",
+          "explanation": "Volume de prompts não mede qualidade nem benefício."
+        },
+        {
+          "text": "Comparar qualidade e tempo total de revisão com uma linha de base e definir critérios para interromper ou ampliar.",
+          "explanation": "O piloto mede o resultado relevante e associa evidências a decisões."
+        },
+        {
+          "text": "Adotar o modelo mais barato sem verificar requisitos de dados.",
+          "explanation": "Custo não substitui critérios de segurança, adequação e qualidade."
+        },
+        {
+          "text": "Definir os indicadores somente após observar os melhores resultados.",
+          "explanation": "A seleção posterior favorece métricas que podem não refletir os objetivos iniciais."
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "treino-5-1-3",
+      "objective": "GenAI-5.1.3",
+      "points": 1,
+      "prompt": "A tarefa é classificar defeitos repetitivos com rótulos estáveis e restrição de dados. Qual critério orienta melhor uma escolha entre modelos pequenos e grandes?",
+      "options": [
+        {
+          "text": "Comparar qualidade, latência, custo e privacidade usando exemplos da tarefa e as restrições da organização.",
+          "explanation": "A avaliação contextual ajuda a escolher um modelo adequado sem presumir que porte determina qualidade."
+        },
+        {
+          "text": "Usar o modelo com mais parâmetros sem rodar avaliação.",
+          "explanation": "Capacidade geral não garante benefício na tarefa específica."
+        },
+        {
+          "text": "Escolher apenas pela janela de contexto mais longa.",
+          "explanation": "É preciso considerar se esse contexto extra é útil e se o modelo atende aos demais critérios."
+        },
+        {
+          "text": "Escolher o menor modelo apenas pelo custo de inferência.",
+          "explanation": "O volume de retrabalho e as restrições de dados também afetam a decisão."
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "treino-5-2-3",
+      "objective": "GenAI-5.2.3",
+      "points": 1,
+      "prompt": "A equipe adota IA para rascunhar casos de teste. Qual mudança de responsabilidade é coerente com o novo processo?",
+      "options": [
+        {
+          "text": "O modelo passa a aceitar sozinho as evidências de teste.",
+          "explanation": "A decisão de aceitar evidências continua sujeita à validação humana."
+        },
+        {
+          "text": "O processo dispensa a manutenção da base de teste.",
+          "explanation": "Uma base atualizada continua necessária para revisar os artefatos."
+        },
+        {
+          "text": "A equipe define quem revisa os rascunhos, quem executa os casos e quem monitora a qualidade.",
+          "explanation": "Os novos artefatos exigem responsabilidades claras de revisão e operação."
+        },
+        {
+          "text": "Toda revisão deve ser feita pela mesma IA que gerou cada caso.",
+          "explanation": "A própria saída não substitui revisão independente e critérios verificáveis."
+        }
+      ],
+      "correct": "c"
+    }
+  ]
+}
