@@ -1,0 +1,52 @@
+import Link from "next/link";
+import { Activity, ArrowDownRight, ArrowRight, BookOpenCheck, ClipboardCheck } from "lucide-react";
+import { modules } from "@/lib/modules";
+
+const indicators = [
+  { label: "Aulas concluídas", status: "Sem conclusões registradas", icon: BookOpenCheck, color: "violet" },
+  { label: "Simulados realizados", status: "Sem tentativas registradas", icon: ClipboardCheck, color: "blue" },
+  { label: "Desempenho", status: "Sem resultados registrados", icon: Activity, color: "green" },
+];
+
+export default function Dashboard() {
+  return (
+    <>
+      <div className="page-heading">
+        <h1>Dashboard</h1>
+        <p>Seu espaço de preparação para a certificação CT-GenAI.</p>
+      </div>
+      <section className="hero" aria-labelledby="trilha">
+        <div className="hero-copy">
+          <span className="hero-label">ISTQB CT-GenAI · v1.1</span>
+          <h2 id="trilha">Prepare-se para a<br className="hidden sm:block" /> certificação CT-GenAI</h2>
+          <p>Estude em português com aulas, exercícios de revisão e referências oficiais em um só lugar.</p>
+          <Link href="/biblioteca" className="hero-link">Consultar referências <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className="hero-art" aria-hidden="true"><span /><span /><span /><i /><b /></div>
+      </section>
+      <section aria-labelledby="progresso">
+        <h2 id="progresso" className="section-heading">Seu progresso</h2>
+        <div className="indicator-grid">
+          {indicators.map(({ label, status, icon: Icon, color }) => (
+            <article key={label} className="panel indicator">
+              <span className={`tile-icon ${color}`}><Icon size={20} aria-hidden="true" /></span>
+              <div><h3>{label}</h3><p>{status}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="modulos">
+        <h2 id="modulos" className="section-heading">Módulos de estudo</h2>
+        <div className="module-grid">
+          {modules.map(({ slug, title, description, icon: Icon, color }) => (
+            <Link key={slug} href={`/${slug}`} className="panel module-link">
+              <span className={`tile-icon ${color}`}><Icon size={20} aria-hidden="true" /></span>
+              <ArrowDownRight className="module-arrow" size={18} aria-hidden="true" />
+              <h3>{title}</h3><p>{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
