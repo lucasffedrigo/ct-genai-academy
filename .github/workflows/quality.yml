@@ -70,9 +70,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - run: docker compose up --build --wait
-      - run: curl -fsS http://127.0.0.1:3000/simulados -o /dev/null
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: docker compose -p academy-ci up --build --wait
+      - run: node tests/deploy/smoke.mjs
       - if: failure()
-        run: docker compose logs --tail=100
+        run: |
+          docker compose -p academy-ci logs --tail=100
+          docker compose -p academy-ci-restored logs --tail=100
       - if: always()
-        run: docker compose down -v
+        run: |
+          docker compose -p academy-ci down -v
+          docker compose -p academy-ci-restored down -v
