@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Acesse [localhost:3000](http://localhost:3000). Com as variáveis do Supabase vazias, a aplicação abre em modo demonstrativo. As 37 aulas autorais e as referências oficiais ficam disponíveis. O modo demonstrativo funciona sem conta e não grava conclusões.
+Acesse [localhost:3000](http://localhost:3000). Com as variáveis do Supabase vazias, a aplicação abre em modo demonstrativo. As 37 aulas autorais e as referências oficiais ficam disponíveis. O modo demonstrativo salva conclusões neste navegador, sem conta. Esses registros ficam neste perfil e não são sincronizados com o Supabase.
 
 ## Habilitar autenticação com Supabase
 

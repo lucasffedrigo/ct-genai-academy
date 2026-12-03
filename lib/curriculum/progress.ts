@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { createSupabaseClient } from "@/lib/supabase/server";
-import { chapters, lessons } from "./lessons";
+import { lessons } from "./lessons";
 
 export const readLessonProgress = cache(async () => {
   const client = await createSupabaseClient();
@@ -22,11 +22,3 @@ export const readLessonProgress = cache(async () => {
   const completed = new Set(data.map(({ lesson_slug }) => lesson_slug as string));
   return { status: "ready", completed } as const;
 });
-
-export function chapterCounts(completed: ReadonlySet<string>) {
-  return chapters.map(({ number, title, lessons }) => ({
-    number, title,
-    completed: lessons.filter(({ slug }) => completed.has(slug)).length,
-    total: lessons.length,
-  }));
-}

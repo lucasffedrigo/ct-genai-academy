@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("exibe o modo demonstrativo e os estados sem progresso", async ({ page }) => {
+test("exibe o modo demonstrativo com progresso local inicial", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText("Modo demonstrativo", { exact: true })).toBeVisible();
-  await expect(page.getByText("Progresso indisponível")).toBeVisible();
+  await expect(page.getByText("0 de 37 aulas concluídas")).toBeVisible();
+  await expect(page.getByText("0 de 5 capítulos concluídos")).toBeVisible();
   await expect(page.getByText("Sem tentativas registradas")).toBeVisible();
-  await expect(page.getByText("Sem resultados registrados")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     page.viewportSize()!.width,
   );
@@ -76,7 +76,7 @@ test("move o foco para o conteúdo ao navegar com o teclado no celular", async (
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
-test("abre uma aula referenciada sem oferecer gravação no modo demonstrativo", async ({ page }) => {
+test("abre uma aula referenciada e persiste a conclusão no navegador", async ({ page }) => {
   await page.goto("/aulas");
   const lessonLinks = page.locator(".lesson-list a");
   await expect(lessonLinks).toHaveCount(37);
@@ -89,11 +89,21 @@ test("abre uma aula referenciada sem oferecer gravação no modo demonstrativo",
   if (await page.getByRole("button", { name: "Abrir menu" }).isVisible()) {
     await page.getByRole("button", { name: "Abrir menu" }).click();
   }
-  await expect(page.getByRole("navigation").getByRole("link", { name: "Aulas" }))
-    .toHaveAttribute("aria-current", "location");
-  await expect(page.getByRole("button", { name: "Marcar como concluída" })).toHaveCount(0);
+  const lessonsLink = page.getByRole("navigation").getByRole("link", { name: "Aulas" });
+  await expect(lessonsLink).toHaveAttribute("aria-current", "location");
+  await expect(lessonsLink).toHaveCSS("background-color", "rgb(239, 233, 252)");
+  await page.getByRole("button", { name: "Marcar como concluída" }).click();
+  await expect(page.getByText("Aula concluída", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Aula concluída", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: /Próxima aula/ }).click();
   await expect(page).toHaveURL("/aulas/genai-1-1-2");
   await page.getByRole("link", { name: "Voltar para a trilha" }).click();
   await expect(page).toHaveURL(/\/aulas#capitulo-1$/);
+  await expect(page.getByRole("link", { name: /O espectro da inteligência artificial.*Concluída/ })).toBeVisible();
+  await page.goto("/desempenho");
+  await expect(page.getByText("1 de 37 aulas concluídas neste navegador")).toBeVisible();
+  await expect(page.getByText("1 de 6 concluídas", { exact: true })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText("1 de 37 aulas concluídas")).toBeVisible();
 });

@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { Activity, ArrowDownRight, ArrowRight, BookOpenCheck, ClipboardCheck } from "lucide-react";
-import { lessons } from "@/lib/curriculum/lessons";
+import { LocalProgressCount } from "@/components/local-study-progress";
+import { chapterCounts, lessons } from "@/lib/curriculum/lessons";
 import { readLessonProgress } from "@/lib/curriculum/progress";
 import { modules } from "@/lib/modules";
 
 export default async function Dashboard() {
   const progress = await readLessonProgress();
-  const lessonStatus = progress.status === "ready"
+  const lessonStatus = progress.status === "demo" ? <LocalProgressCount /> : progress.status === "ready"
     ? `${progress.completed.size} de ${lessons.length} aulas concluídas`
     : "Progresso indisponível";
+  const chapterProgress = progress.status === "ready" ? chapterCounts(progress.completed) : null;
+  const chapterStatus = progress.status === "demo" ? <LocalProgressCount byChapter /> : chapterProgress
+    ? `${chapterProgress.filter(({ completed, total }) => completed === total).length} de ${chapterProgress.length} capítulos concluídos`
+    : "Progresso indisponível";
+
   const indicators = [
     { label: "Aulas concluídas", status: lessonStatus, icon: BookOpenCheck, color: "violet" },
     { label: "Simulados realizados", status: "Sem tentativas registradas", icon: ClipboardCheck, color: "blue" },
-    { label: "Desempenho", status: "Sem resultados registrados", icon: Activity, color: "green" },
+    { label: "Capítulos concluídos", status: chapterStatus, icon: Activity, color: "green" },
   ];
 
   return (

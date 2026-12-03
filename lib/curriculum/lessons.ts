@@ -176,3 +176,11 @@ export const chapters = [
 export function findLesson(slug: string) {
   return lessons.find((lesson) => lesson.slug === slug);
 }
+
+export function chapterCounts(completed: ReadonlySet<string>) {
+  return chapters.map(({ number, title, lessons }) => ({
+    number, title,
+    completed: lessons.filter(({ slug }) => completed.has(slug)).length,
+    total: lessons.length,
+  }));
+}

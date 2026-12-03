@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CircleCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ProgressMessage } from "@/components/study-progress";
+import { LocalLessonCompletion } from "@/components/local-study-progress";
+import { CompletedLabel, ProgressMessage } from "@/components/study-progress";
 import { findLesson, lessons } from "@/lib/curriculum/lessons";
 import { readLessonProgress } from "@/lib/curriculum/progress";
 import { syllabus, syllabusPage } from "@/lib/curriculum/sources";
@@ -47,8 +48,8 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
       <section className="panel study-note completion" aria-labelledby="conclusao">
         <h2 id="conclusao">Conclusão da aula</h2>
         {erro === "conclusao" && <p role="alert">Não foi possível salvar a conclusão. Tente novamente.</p>}
-        {completed ? (
-          <p className="lesson-done"><CircleCheck size={17} aria-hidden="true" /> Aula concluída</p>
+        {progress.status === "demo" ? <LocalLessonCompletion slug={lesson.slug} /> : completed ? (
+          <p><CompletedLabel lesson /></p>
         ) : progress.status === "ready" ? (
           <form action={completeLesson.bind(null, lesson.slug)}>
             <button className="primary-button" type="submit">Marcar como concluída</button>
