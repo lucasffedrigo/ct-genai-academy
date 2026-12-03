@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import type { OptionId, Question, QuizSize } from "./bank.ts";
+import { nextReview, type Review, type ReviewGrade } from "../study/review.ts";
 import { selectQuestions, type Answers } from "./engine.ts";
 
 type AttemptRow = {
@@ -42,6 +43,14 @@ export class QuizStore {
       ) STRICT;
       CREATE INDEX IF NOT EXISTS quiz_attempts_owner_started
         ON quiz_attempts(owner, started_at DESC);
+      CREATE TABLE IF NOT EXISTS flashcard_reviews (
+        owner TEXT NOT NULL,
+        card_id TEXT NOT NULL,
+        due_at INTEGER NOT NULL,
+        streak INTEGER NOT NULL CHECK (streak BETWEEN 0 AND 4),
+        reviewed_at INTEGER NOT NULL,
+        PRIMARY KEY (owner, card_id)
+      ) STRICT;
     `);
   }
 
@@ -93,6 +102,52 @@ export class QuizStore {
     const rows = this.db.prepare("SELECT * FROM quiz_attempts WHERE owner = ? ORDER BY started_at DESC, id DESC LIMIT 50")
       .all(owner) as AttemptRow[];
     return rows.map(decode);
+  }
+
+  finishedAttempts(owner: string, now = Date.now()) {
+    this.expire(owner, now);
+    const rows = this.db.prepare(`
+      SELECT * FROM quiz_attempts
+      WHERE owner = ? AND finished_at IS NOT NULL
+      ORDER BY finished_at DESC, id DESC LIMIT 50
+    `).all(owner) as (AttemptRow & { finished_at: number })[];
+    return rows.map((row) => ({ ...decode(row), finishedAt: row.finished_at }));
+  }
+
+  reviews(owner: string) {
+    const rows = this.db.prepare(`
+      SELECT card_id AS id, due_at AS dueAt, streak, reviewed_at AS reviewedAt
+      FROM flashcard_reviews WHERE owner = ?
+    `).all(owner) as (Review & { id: string })[];
+    return new Map<string, Review>(rows.map(({ id, ...review }) => [id, review]));
+  }
+
+  review(owner: string, card: string, grade: ReviewGrade, now = Date.now()) {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const previous = this.db.prepare(`
+        SELECT due_at AS dueAt, streak, reviewed_at AS reviewedAt
+        FROM flashcard_reviews WHERE owner = ? AND card_id = ?
+      `).get(owner, card) as Review | undefined;
+
+      if (previous && previous.dueAt > now) {
+        this.db.exec("COMMIT");
+        return previous;
+      }
+
+      const review = nextReview(previous, grade, now);
+      this.db.prepare(`
+        INSERT INTO flashcard_reviews (owner, card_id, due_at, streak, reviewed_at)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(owner, card_id) DO UPDATE SET
+          due_at = excluded.due_at, streak = excluded.streak, reviewed_at = excluded.reviewed_at
+      `).run(owner, card, review.dueAt, review.streak, review.reviewedAt);
+      this.db.exec("COMMIT");
+      return review;
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
 
   countFinished(owner: string, now = Date.now()) {
