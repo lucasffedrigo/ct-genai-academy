@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("exibe o modo demonstrativo e os estados sem progresso", async ({ page }) => {
+test("exibe o modo demonstrativo com progresso local inicial", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText("Modo demonstrativo", { exact: true })).toBeVisible();
-  await expect(page.getByText("Sem conclusões registradas")).toBeVisible();
+  await expect(page.getByText("0 de 37 aulas concluídas")).toBeVisible();
+  await expect(page.getByText("0 de 5 capítulos concluídos")).toBeVisible();
   await expect(page.getByText("Sem tentativas registradas")).toBeVisible();
-  await expect(page.getByText("Sem resultados registrados")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     page.viewportSize()!.width,
   );
@@ -23,11 +23,11 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Navegação principal" });
 
   for (const [slug, title, empty] of [
-    ["aulas", "Aulas", "Nenhuma aula disponível"],
+    ["aulas", "Aulas", "1. Fundamentos de IA generativa"],
     ["simulados", "Simulados", "Nenhum simulado disponível"],
     ["flashcards", "Flashcards", "Nenhum flashcard disponível"],
-    ["desempenho", "Desempenho", "Sem dados de desempenho"],
-    ["biblioteca", "Biblioteca", "Nenhum material adicional disponível"],
+    ["desempenho", "Desempenho", "Progresso nas aulas"],
+    ["biblioteca", "Biblioteca", "Referências oficiais"],
   ]) {
     if (isMobile) await toggle.click();
     const link = nav.getByRole("link", { name: title });
@@ -43,7 +43,7 @@ test("navega pelos módulos e identifica a página atual", async ({ page }) => {
     if (isMobile) await page.getByRole("button", { name: "Fechar menu" }).click();
   }
 
-  await expect(page.getByRole("link", { name: "ISTQB Certificação e syllabus" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Certificação internacional/ })).toHaveAttribute(
     "href", "https://istqb.org/certifications/gen-ai/",
   );
 });
@@ -74,4 +74,36 @@ test("move o foco para o conteúdo ao navegar com o teclado no celular", async (
   await expect(page).toHaveURL("/aulas");
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("abre uma aula referenciada e persiste a conclusão no navegador", async ({ page }) => {
+  await page.goto("/aulas");
+  const lessonLinks = page.locator(".lesson-list a");
+  await expect(lessonLinks).toHaveCount(37);
+  await lessonLinks.first().click();
+
+  await expect(page.getByRole("heading", { name: "O espectro da inteligência artificial" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /seção 1.1.1/ })).toHaveAttribute(
+    "href", "https://istqb.org/?sdm_process_download=1&download_id=6295#page=14",
+  );
+  if (await page.getByRole("button", { name: "Abrir menu" }).isVisible()) {
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+  }
+  const lessonsLink = page.getByRole("navigation").getByRole("link", { name: "Aulas" });
+  await expect(lessonsLink).toHaveAttribute("aria-current", "location");
+  await expect(lessonsLink).toHaveCSS("background-color", "rgb(239, 233, 252)");
+  await page.getByRole("button", { name: "Marcar como concluída" }).click();
+  await expect(page.getByText("Aula concluída", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Aula concluída", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Próxima aula/ }).click();
+  await expect(page).toHaveURL("/aulas/genai-1-1-2");
+  await page.getByRole("link", { name: "Voltar para a trilha" }).click();
+  await expect(page).toHaveURL(/\/aulas#capitulo-1$/);
+  await expect(page.getByRole("link", { name: /O espectro da inteligência artificial.*Concluída/ })).toBeVisible();
+  await page.goto("/desempenho");
+  await expect(page.getByText("1 de 37 aulas concluídas neste navegador")).toBeVisible();
+  await expect(page.getByText("1 de 6 concluídas", { exact: true })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText("1 de 37 aulas concluídas")).toBeVisible();
 });
