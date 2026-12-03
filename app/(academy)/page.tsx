@@ -3,10 +3,14 @@ import { Activity, ArrowDownRight, ArrowRight, BookOpenCheck, ClipboardCheck } f
 import { LocalProgressCount } from "@/components/local-study-progress";
 import { chapterCounts, lessons } from "@/lib/curriculum/lessons";
 import { readLessonProgress } from "@/lib/curriculum/progress";
+import { quizOwner, withQuizStore } from "@/lib/quiz/session";
 import { modules } from "@/lib/modules";
 
 export default async function Dashboard() {
-  const progress = await readLessonProgress();
+  const [progress, completedQuizzes] = await Promise.all([
+    readLessonProgress(),
+    quizOwner().then((owner) => owner ? withQuizStore((store) => store.countFinished(owner)) : 0).catch(() => null),
+  ]);
   const lessonStatus = progress.status === "demo" ? <LocalProgressCount /> : progress.status === "ready"
     ? `${progress.completed.size} de ${lessons.length} aulas concluídas`
     : "Progresso indisponível";
@@ -17,7 +21,7 @@ export default async function Dashboard() {
 
   const indicators = [
     { label: "Aulas concluídas", status: lessonStatus, icon: BookOpenCheck, color: "violet" },
-    { label: "Simulados realizados", status: "Sem tentativas registradas", icon: ClipboardCheck, color: "blue" },
+    { label: "Simulados realizados", status: completedQuizzes === null ? "Histórico indisponível" : completedQuizzes > 0 ? `${completedQuizzes} ${completedQuizzes === 1 ? "treino encerrado" : "treinos encerrados"}` : "Sem treinos encerrados", icon: ClipboardCheck, color: "blue" },
     { label: "Capítulos concluídos", status: chapterStatus, icon: Activity, color: "green" },
   ];
 

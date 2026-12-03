@@ -4,7 +4,7 @@ Plataforma independente de preparação para a certificação ISTQB CT-GenAI v1.
 
 ## Executar localmente
 
-Instale o Node.js 22 ou superior e use o npm.
+Instale o Node.js 22.18 ou superior e use o npm.
 
 ```bash
 npm ci
@@ -20,6 +20,30 @@ Acesse [localhost:3000](http://localhost:3000). Com as variáveis do Supabase va
 3. Habilite o provedor de e-mail e crie um usuário de teste em **Authentication → Users**, com e-mail confirmado e senha. Reinicie o servidor e use **Entrar**. Depois, use **Sair** para encerrar a sessão deste navegador.
 
 Abra uma aula e selecione **Marcar como concluída**. Uma inscrição por aula e por conta é gravada em `lesson_progress`. O dashboard, a trilha e a página **Desempenho** mostram os registros salvos, sem simular métricas. Recarregue a página e compare duas contas de teste para validar persistência e isolamento.
+
+## Simulados e banco de questões
+
+O módulo **Simulados** inclui 20 questões autorais baseadas no syllabus CT-GenAI v1.1. O banco inicial permite treinos com 10 ou 20 questões. A opção de 40 fica disponível para treino quando houver questões suficientes no banco. O servidor guarda as respostas conforme são selecionadas e apresenta gabarito, comentários e pontuação só depois do encerramento manual ou do fim do prazo.
+
+O treino distribui questões entre capítulos e prioriza itens inéditos. Uma questão passa a ser repetida após ser incluída em uma tentativa anterior do mesmo perfil. O resultado separa itens inéditos e repetidos, além de mostrar pontos por capítulo e nível cognitivo. Questões em branco valem zero.
+
+A [tabela oficial do ISTQB v1.21](https://istqb.org/?sdm_process_download=1&download_id=3832#page=30) documenta 40 questões em 60 minutos, pesos de 1 ponto para K1/K2 e 2 para K3 e distribuição por capítulo de 7/11/10/5/7. A tabela-resumo ainda identifica o CT-GenAI como v1.0. O aplicativo usa os pesos como referência e oferece **treino autoral**, sem modo prova ou previsão de aprovação.
+
+### Importar um banco
+
+Use o [banco JSON incluído](content/practice-questions.json) como modelo. O importador valida a versão do formato, IDs únicos, objetivos do syllabus, pesos e quatro alternativas distintas com explicações e gabarito. Revise a qualidade do conteúdo antes de importar. Preserve o ID ao corrigir a redação da mesma questão e use um ID novo para uma questão diferente, pois o histórico de exposição usa esse identificador.
+
+```bash
+npm run questions:import -- caminho/do/banco.json
+```
+
+A importação válida substitui o banco para novas tentativas. Tentativas em andamento e correções anteriores conservam o conteúdo com que foram iniciadas. Um arquivo inválido preserva o banco anterior.
+
+### Onde o histórico fica salvo
+
+O SQLite embutido no Node grava os simulados em `.academy-data/`, fora do Git. Aponte `ACADEMY_QUIZ_DATA_DIR` para outro diretório privado e gravável se precisar manter os dados em um volume persistente. Use a mesma configuração no servidor e no importador. Em instalações sem volume persistente o histórico pode se perder ao reiniciar ou trocar de instância.
+
+Sem conta, o histórico pertence ao perfil do navegador que iniciou a tentativa, identificado por um cookie HTTP-only. Com sessão Supabase, pertence à conta autenticada nesse servidor. Os históricos são independentes e não são transferidos ao entrar ou sair da conta. As telas mostram até 50 tentativas recentes.
 
 ## Validação
 

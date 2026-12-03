@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findModule, modules } from "@/lib/modules";
 
-const remainingModules = modules.filter(({ slug }) => slug === "simulados" || slug === "flashcards");
+const remainingModules = modules.filter(({ slug }) => slug === "flashcards");
 
 export function generateStaticParams() {
   return remainingModules.map(({ slug }) => ({ modulo: slug }));
