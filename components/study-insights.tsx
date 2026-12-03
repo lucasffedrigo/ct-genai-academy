@@ -2,7 +2,7 @@ import Link from "next/link";
 import { findCard } from "@/lib/curriculum/study-guides";
 import type { studyState } from "@/lib/study/state";
 
-type StudyState = Awaited<ReturnType<typeof studyState>>;
+type StudyState = Extract<Awaited<ReturnType<typeof studyState>>, { status: "ready" }>;
 type Row = StudyState["evidence"]["byChapter" | "byLevel"][number];
 
 function Outcome({ answered, correct }: Row["counts"]["fresh"]) {

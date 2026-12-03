@@ -8,8 +8,10 @@ test("revela o cartão, salva a revisão e preserva o agendamento após recarreg
   await expect(page.getByText(/O simbólico aplica regras explícitas/)).toHaveCount(0);
   await page.getByRole("button", { name: "Mostrar resposta" }).click();
   await expect(page.getByText(/O simbólico aplica regras explícitas/)).toBeVisible();
-  await page.getByRole("button", { name: "Lembrei", exact: true }).click();
+  await page.getByRole("button", { name: "Lembrei", exact: true }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("status").filter({ hasText: "Revisão salva." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Por que contar palavras/ })).toBeFocused();
   await page.goto("/flashcards?cartao=genai-1-1-1");
   await expect(page.getByText(/Próxima revisão em/)).toBeVisible();
   await page.getByRole("button", { name: "Mostrar resposta" }).click();

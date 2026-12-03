@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { reviewFlashcard } from "@/app/(academy)/flashcards/actions";
 
@@ -37,5 +37,20 @@ export function FlashcardReveal({ id, answer, canReview }: {
         )}
       </div>
     </>
+  );
+}
+
+export function ReviewNotice({ nextCard, due }: { nextCard: boolean; due: string }) {
+  const notice = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const destination = nextCard ? document.getElementById("pergunta-cartao") : notice.current;
+    destination?.focus();
+  }, [nextCard, due]);
+
+  return (
+    <p ref={notice} role="status" tabIndex={-1} className="study-feedback">
+      Revisão salva. Próxima revisão em {due}.
+    </p>
   );
 }

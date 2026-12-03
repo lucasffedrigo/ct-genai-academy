@@ -27,7 +27,14 @@ export default async function PerformancePage() {
           </>
         )}
       </section>
-      <StudyInsights evidence={study.evidence} queue={study.queue} />
+      {study.status === "ready" ? (
+        <StudyInsights evidence={study.evidence} queue={study.queue} />
+      ) : (
+        <section className="panel study-note" aria-labelledby="progresso-simulados">
+          <h2 id="progresso-simulados" className="section-heading">Desempenho nos treinos e revisões</h2>
+          <p role="status">O histórico de treinos e revisões está temporariamente indisponível. Atualize a página para tentar novamente.</p>
+        </section>
+      )}
     </>
   );
 }
