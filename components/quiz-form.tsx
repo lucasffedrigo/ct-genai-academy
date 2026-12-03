@@ -35,6 +35,7 @@ export function QuizForm({ id, questions, initialAnswers, remainingMs }: {
   }, [remainingMs, router]);
 
   function save(choice: OptionId) {
+    if (pending || seconds === 0) return;
     setMessage("");
     run(async () => {
       try {
@@ -75,7 +76,7 @@ export function QuizForm({ id, questions, initialAnswers, remainingMs }: {
           </button>
         ))}
       </nav>
-      <fieldset className="panel quiz-question" disabled={pending || seconds === 0}>
+      <fieldset className="panel quiz-question" disabled={seconds === 0} aria-busy={pending}>
         <legend className="quiz-legend">Questão {index + 1} de {questions.length} · {question.points} {question.points === 1 ? "ponto" : "pontos"}</legend>
         <p>{question.prompt}</p>
         <div className="quiz-answers">
@@ -92,10 +93,16 @@ export function QuizForm({ id, questions, initialAnswers, remainingMs }: {
         <button type="button" className="account-button" disabled={index === 0 || pending} onClick={() => navigate(index - 1)}>Anterior</button>
         <button type="button" className="account-button" disabled={index === questions.length - 1 || pending} onClick={() => navigate(index + 1)}>Próxima</button>
       </div>
-      <form action={finishQuiz.bind(null, id)} className="quiz-finish">
-        <p className="quiz-muted">Questões sem resposta valem zero. Após encerrar, suas respostas ficam bloqueadas.</p>
-        <button className="primary-button" type="submit" disabled={pending || seconds === 0}>Encerrar e corrigir</button>
-      </form>
+      {seconds === 0 ? (
+        <button className="primary-button quiz-finish" type="button" onClick={() => router.refresh()}>
+          Atualizar correção
+        </button>
+      ) : (
+        <form action={finishQuiz.bind(null, id)} className="quiz-finish">
+          <p className="quiz-muted">Questões sem resposta valem zero. Após encerrar, suas respostas ficam bloqueadas.</p>
+          <button className="primary-button" type="submit" disabled={pending}>Encerrar e corrigir</button>
+        </form>
+      )}
     </>
   );
 }

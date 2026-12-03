@@ -31,7 +31,7 @@ A [tabela oficial do ISTQB v1.21](https://istqb.org/?sdm_process_download=1&down
 
 ### Importar um banco
 
-Use o [banco JSON incluído](content/practice-questions.json) como modelo. O importador valida a versão do formato, IDs únicos, objetivos do syllabus, pesos e quatro alternativas distintas com explicações e gabarito. Revise a qualidade do conteúdo antes de importar.
+Use o [banco JSON incluído](content/practice-questions.json) como modelo. O importador valida a versão do formato, IDs únicos, objetivos do syllabus, pesos e quatro alternativas distintas com explicações e gabarito. Revise a qualidade do conteúdo antes de importar. Preserve o ID ao corrigir a redação da mesma questão e use um ID novo para uma questão diferente, pois o histórico de exposição usa esse identificador.
 
 ```bash
 npm run questions:import -- caminho/do/banco.json

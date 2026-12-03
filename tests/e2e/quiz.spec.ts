@@ -8,8 +8,11 @@ test("salva uma resposta, isola a tentativa e libera a correção após encerrar
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.getByText("Gabarito:", { exact: true })).toHaveCount(0);
 
-  await page.getByRole("radio").first().click();
+  const firstOption = page.getByRole("radio").first();
+  await firstOption.focus();
+  await page.keyboard.press("Space");
   await expect(page.getByText("Resposta salva.", { exact: true })).toBeVisible();
+  await expect(firstOption).toBeFocused();
   await page.reload();
   await expect(page.getByRole("radio").first()).toBeChecked();
   await expect(page.getByText("1 de 10 respondidas", { exact: true })).toBeVisible();

@@ -70,7 +70,7 @@ export default async function AttemptPage({ params, searchParams }: PageProps<"/
             ))}
           </ol>
         </>
-      ) : <QuizForm id={id} questions={publicQuestions(questions)} initialAnswers={answers} remainingMs={remainingMs} />}
+      ) : <QuizForm key={id} id={id} questions={publicQuestions(questions)} initialAnswers={answers} remainingMs={remainingMs} />}
     </div>
   );
 }
